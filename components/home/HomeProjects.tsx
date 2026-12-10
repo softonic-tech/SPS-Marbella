@@ -13,21 +13,21 @@ const FEATURED: readonly {
   category: ServiceKey;
 }[] = [
   {
-    src: '/assets/04-marbella-villa-entrance.png',
-    width: 1536,
-    height: 1024,
+    src: '/assets/home-villa.jpg',
+    width: 1920,
+    height: 1440,
     category: 'architecture',
   },
   {
-    src: '/assets/02-marbella-luxury-interior.png',
-    width: 1677,
-    height: 938,
+    src: '/assets/home-cinema.jpg',
+    width: 1024,
+    height: 768,
     category: 'interiors',
   },
   {
-    src: '/assets/03-marbella-terrace-pool.png',
-    width: 1670,
-    height: 941,
+    src: '/assets/home-bedroom.jpg',
+    width: 768,
+    height: 1024,
     category: 'construction',
   },
 ];

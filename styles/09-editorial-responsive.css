@@ -47,8 +47,8 @@
   .editorial-hero {
     height: 100svh;
     min-height: 700px;
-    background-image: url('/assets/sps-hero-mobile-selected.png');
-    background-position: center bottom;
+    background-image: url('/assets/home-cinema.jpg');
+    background-position: center;
     background-size: cover;
     padding: 0;
   }
@@ -66,9 +66,9 @@
     inset: 210px 0 auto;
     display: block;
     min-height: 0;
-    background: rgba(238, 215, 190, .2);
-    border-top: 1px solid rgba(91, 69, 49, .18);
-    border-bottom: 1px solid rgba(91, 69, 49, .18);
+    background: rgba(12, 9, 7, .28);
+    border-top: 1px solid rgba(247, 239, 228, .22);
+    border-bottom: 1px solid rgba(247, 239, 228, .22);
   }
   .hero-division {
     height: 70px;
@@ -79,11 +79,11 @@
     text-align: left;
     padding: 0 24px;
     border-right: 0;
-    border-bottom: 1px solid rgba(91, 69, 49, .19);
-    background: rgba(242, 222, 201, .16);
+    border-bottom: 1px solid rgba(247, 239, 228, .18);
+    background: rgba(12, 9, 7, .18);
   }
   .hero-division:last-child { border-bottom: 0; }
-  .hero-division:active { background: rgba(255, 247, 236, .35); }
+  .hero-division:active { background: rgba(255, 247, 236, .12); }
   .hero-division-icon,
   .hero-division-rule { display: none; }
   .hero-division h2 {

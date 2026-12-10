@@ -173,23 +173,8 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
     "name": "Los Arqueros",
     "kind": "extension",
     "category": "construction",
-    "cover": "/Reference/Los Arqueros, extension & renovation/During/IMG_9795 - stor.jpeg",
+    "cover": "/Reference/Los-Arqueros-photos/Los-Arqueros-01.jpg",
     "media": [
-      {
-        "src": "/Reference/Los Arqueros, extension & renovation/During/5599DD32-CD56-4E14-B4F6-3A8A0676DAEF - stor.jpeg",
-        "stage": "during",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Los Arqueros, extension & renovation/During/68385551-c08f-4ea2-86ba-4cec2495dd17 - stor.jpeg",
-        "stage": "during",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Los Arqueros, extension & renovation/During/IMG_0198.MOV",
-        "stage": "during",
-        "kind": "video"
-      },
       {
         "src": "/Reference/Los Arqueros, extension & renovation/Before/IMG_4684 - stor.jpeg",
         "stage": "before",
@@ -209,6 +194,21 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
         "src": "/Reference/Los Arqueros, extension & renovation/Before/IMG_6743 - stor.jpeg",
         "stage": "before",
         "kind": "image"
+      },
+      {
+        "src": "/Reference/Los Arqueros, extension & renovation/During/5599DD32-CD56-4E14-B4F6-3A8A0676DAEF - stor.jpeg",
+        "stage": "during",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los Arqueros, extension & renovation/During/68385551-c08f-4ea2-86ba-4cec2495dd17 - stor.jpeg",
+        "stage": "during",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los Arqueros, extension & renovation/During/IMG_0198.MOV",
+        "stage": "during",
+        "kind": "video"
       },
       {
         "src": "/Reference/Los Arqueros, extension & renovation/During/IMG_6950 - stor.jpeg",
@@ -238,6 +238,211 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
       {
         "src": "/Reference/Los Arqueros, extension & renovation/During/IMG_9795 - stor.jpeg",
         "stage": "during",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-01.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-02.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-03.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-04.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-05.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-06.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-07.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-08.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-09.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-10.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-11.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-12.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-13.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-14.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-15.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-16.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-17.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-18.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-19.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-20.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-21.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-22.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-23.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-24.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-25.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-26.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-27.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-28.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-29.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-30.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-31.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-32.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-33.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-34.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-35.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-36.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-37.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-38.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-39.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-40.jpg",
+        "stage": "photos",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-41.webp",
+        "stage": "photos",
         "kind": "image"
       }
     ]

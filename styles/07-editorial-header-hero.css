@@ -65,10 +65,31 @@
 .header-contact:hover { background: #695845; color: #fff; border-color: #695845; }
 
 /* --- Home ("editorial") header variant ---------------------------------- */
-/* Same chrome as the other pages: logo, nav links, contact, and the menu button. */
+/* Light chrome over the dark cinema hero so nav and brand stay readable. */
+
+.site-header.home-view {
+  color: #f4ebe0;
+}
+.site-header.home-view .brand { color: #f7efe4; }
+.site-header.home-view .brand img {
+  filter: brightness(0) invert(1) opacity(.94);
+}
+.site-header.home-view .main-nav a { color: #f4ebe0; }
+.site-header.home-view .lang button { color: rgba(244, 235, 224, .72); }
+.site-header.home-view .lang button.active { color: #f7efe4; }
+.site-header.home-view .lang button + button:before { color: rgba(244, 235, 224, .55); }
+.site-header.home-view .header-contact {
+  border-color: rgba(244, 235, 224, .55);
+  color: #f7efe4;
+}
+.site-header.home-view .header-contact:hover {
+  background: #f7efe4;
+  color: #3d3228;
+  border-color: #f7efe4;
+}
 
 .site-header.home-view .menu-toggle {
-  color: #5e4d3d;
+  color: #f7efe4;
   font-size: 21px;
   line-height: 1;
   padding: 4px 0 4px 6px;
@@ -103,15 +124,20 @@
   height: 100svh;
   min-height: 720px;
   overflow: hidden;
-  background: #f3e6d8 url('/assets/sps-hero-selected-clean.png') center/cover no-repeat;
-  color: #604b38;
+  background: #1a1512 url('/assets/home-cinema.jpg') center/cover no-repeat;
+  color: #f4ebe0;
   isolation: isolate;
 }
 .editorial-hero:before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 248, 240, .13);
+  background: linear-gradient(
+    180deg,
+    rgba(12, 9, 7, .55) 0%,
+    rgba(12, 9, 7, .28) 38%,
+    rgba(12, 9, 7, .62) 100%
+  );
   pointer-events: none;
 }
 
@@ -122,7 +148,7 @@
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
-  color: #5b4633;
+  color: #f7efe4;
   white-space: nowrap;
 }
 .hero-identity-mark { font: 400 clamp(72px, 8vw, 126px)/.78 var(--serif); letter-spacing: -.075em; }
@@ -133,7 +159,7 @@
   letter-spacing: .42em;
   text-indent: .42em;
 }
-.hero-identity-line { width: 128px; height: 1px; background: rgba(78, 58, 40, .72); margin: 25px auto 18px; }
+.hero-identity-line { width: 128px; height: 1px; background: rgba(247, 239, 228, .72); margin: 25px auto 18px; }
 .hero-identity-tag {
   font-size: clamp(10px, 1vw, 16px);
   letter-spacing: .48em;
@@ -158,11 +184,11 @@
   align-items: center;
   text-align: center;
   padding: 9.2vh 2vw 4vh;
-  border-right: 1px solid rgba(91, 69, 49, .25);
+  border-right: 1px solid rgba(247, 239, 228, .22);
   transition: background .35s ease, color .35s ease;
 }
 .hero-division:last-child { border-right: 0; }
-.hero-division:hover { background: rgba(255, 247, 236, .2); }
+.hero-division:hover { background: rgba(255, 247, 236, .12); }
 .hero-division h2 {
   font: 400 clamp(22px, 2.15vw, 36px)/1.15 var(--serif);
   letter-spacing: .11em;
