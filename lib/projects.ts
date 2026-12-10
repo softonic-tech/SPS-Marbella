@@ -557,6 +557,31 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
     "cover": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5036.jpeg",
     "media": [
       {
+        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_2717 - stor.jpeg",
+        "stage": "before",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_2865 - stor.jpeg",
+        "stage": "before",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_3030 - stor.jpeg",
+        "stage": "before",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_3274 - stor.jpeg",
+        "stage": "before",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_3524 - stor.jpeg",
+        "stage": "before",
+        "kind": "image"
+      },
+      {
         "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5036.jpeg",
         "stage": "after",
         "kind": "image"
