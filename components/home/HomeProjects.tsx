@@ -25,9 +25,9 @@ const FEATURED: readonly {
     category: 'interiors',
   },
   {
-    src: '/assets/home-bedroom.jpg',
-    width: 768,
-    height: 1024,
+    src: '/assets/home-living.jpg',
+    width: 1920,
+    height: 1440,
     category: 'construction',
   },
 ];

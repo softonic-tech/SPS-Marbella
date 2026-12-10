@@ -36,8 +36,14 @@ export default function ProjectsGallery() {
     () => new Set(CLIENT_PROJECTS.map((project) => project.category)),
     [],
   );
+  // Construction / Interiors chips hidden per client request; keep All (+ any other services).
   const filters = useMemo(
-    () => (['all', ...SERVICE_KEYS] as const).filter((key) => key === 'all' || usedCategories.has(key)),
+    () =>
+      (['all', ...SERVICE_KEYS] as const).filter(
+        (key) =>
+          key === 'all' ||
+          (usedCategories.has(key) && key !== 'construction' && key !== 'interiors'),
+      ),
     [usedCategories],
   );
   const visible = useMemo(
@@ -81,28 +87,30 @@ export default function ProjectsGallery() {
 
       <section className="section">
         <div className="shell">
-          <div className="filters">
-            {filters.map((key) => {
-              const label = key === 'all' ? t.filters[0] : t.nav[key];
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  className={key === filter ? 'active' : undefined}
-                  aria-pressed={key === filter}
-                  onClick={() => {
-                    setFilter(key);
-                    const next = CLIENT_PROJECTS.find(
-                      (project) => key === 'all' || project.category === key,
-                    );
-                    if (next) openProject(next);
-                  }}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+          {filters.length > 1 ? (
+            <div className="filters">
+              {filters.map((key) => {
+                const label = key === 'all' ? t.filters[0] : t.nav[key];
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={key === filter ? 'active' : undefined}
+                    aria-pressed={key === filter}
+                    onClick={() => {
+                      setFilter(key);
+                      const next = CLIENT_PROJECTS.find(
+                        (project) => key === 'all' || project.category === key,
+                      );
+                      if (next) openProject(next);
+                    }}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
 
           {active ? (
             <div className="project-studio">

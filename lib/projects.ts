@@ -18,8 +18,11 @@ export type ClientProject = {
   media: readonly ProjectMedia[];
 };
 
+/** Preferred projects carousel order; remaining projects follow as defined below. */
+const PROJECT_ORDER = ['los-arqueros', 'la-resina', 'nonnas'] as const;
+
 /** Client reference projects. Served from public/Reference; homepage imagery is separate. */
-export const CLIENT_PROJECTS: readonly ClientProject[] = [
+const PROJECTS_UNORDERED: readonly ClientProject[] = [
   {
     "id": "danderyd",
     "name": "Danderyd",
@@ -97,11 +100,6 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
     "cover": "/Reference/La resina, basement renovation/After/IMG_7667 - stor.jpeg",
     "media": [
       {
-        "src": "/Reference/La resina, basement renovation/After/bfe75def-c724-452e-ab35-5e9bca171578 - stor.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
         "src": "/Reference/La resina, basement renovation/Before/D228D731-FC4E-48AB-945B-E22A2D2A96E8 - stor.jpeg",
         "stage": "before",
         "kind": "image"
@@ -147,7 +145,12 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
         "kind": "image"
       },
       {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7288 - stor.jpeg",
+        "src": "/Reference/La resina, basement renovation/After/IMG_7667 - stor.jpeg",
+        "stage": "after",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/La resina, basement renovation/After/IMG_7797 - stor.jpeg",
         "stage": "after",
         "kind": "image"
       },
@@ -157,12 +160,7 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
         "kind": "image"
       },
       {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7667 - stor.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7797 - stor.jpeg",
+        "src": "/Reference/La resina, basement renovation/After/IMG_7288 - stor.jpeg",
         "stage": "after",
         "kind": "image"
       }
@@ -734,4 +732,9 @@ export const CLIENT_PROJECTS: readonly ClientProject[] = [
       }
     ]
   }
+];
+
+export const CLIENT_PROJECTS: readonly ClientProject[] = [
+  ...PROJECT_ORDER.map((id) => PROJECTS_UNORDERED.find((project) => project.id === id)!),
+  ...PROJECTS_UNORDERED.filter((project) => !(PROJECT_ORDER as readonly string[]).includes(project.id)),
 ];

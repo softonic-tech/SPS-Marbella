@@ -74,7 +74,7 @@
 }
 .home-feature-image {
   min-height: 620px;
-  background: center/cover url('/assets/home-bedroom.jpg');
+  background: center/cover url('/assets/home-feature.jpg');
 }
 .home-feature-copy { display: flex; flex-direction: column; justify-content: center; padding: 8vw; }
 .home-feature-copy h2 {

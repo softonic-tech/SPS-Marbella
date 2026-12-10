@@ -12,7 +12,7 @@ export default function HomeFeature() {
 
   return (
     <section className="home-feature">
-      <div className="home-feature-image" role="img" aria-label="Finished bedroom interior" />
+      <div className="home-feature-image" role="img" aria-label="Los Arqueros finished living space" />
       <Reveal className="home-feature-copy">
         <span className="home-index">SPS · MARBELLA</span>
         <h2>{t.whyTitle}</h2>
