@@ -16,20 +16,20 @@ const FEATURED: readonly {
 }[] = [
   {
     src: image.architecture,
-    width: 1916,
-    height: 821,
+    width: 1920,
+    height: 1440,
     category: 'architecture',
   },
   {
     src: image.interiors,
-    width: 1828,
-    height: 860,
+    width: 1920,
+    height: 1280,
     category: 'interiors',
   },
   {
     src: image.construction,
-    width: 1916,
-    height: 821,
+    width: 1920,
+    height: 1440,
     category: 'construction',
   },
 ];

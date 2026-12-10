@@ -56,13 +56,13 @@ export const CONTACT_WHATSAPP = 'https://wa.me/46762500172';
 
 /**
  * Division photography in /public/assets.
- * These are the service-page heroes and the matching homepage section tiles.
+ * Shared by service-page heroes and homepage section tiles.
  */
 export const image = {
   hero: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=88',
-  architecture: '/assets/architecture.png',
-  construction: '/assets/construction.png',
-  interiors: '/assets/interiors.png',
+  architecture: '/assets/home-villa.jpg',
+  construction: '/assets/home-living.jpg',
+  interiors: '/assets/home-feature.jpg',
   development: '/assets/development.png',
   project1: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1300&q=85',
   project2: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1300&q=85',

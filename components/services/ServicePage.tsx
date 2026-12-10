@@ -8,10 +8,18 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { image } from '@/lib/site';
 import type { ServiceKey } from '@/lib/i18n/types';
 
+const SERVICE_IMAGE_SIZE: Record<ServiceKey, { width: number; height: number }> = {
+  architecture: { width: 1920, height: 1440 },
+  construction: { width: 1920, height: 1440 },
+  interiors: { width: 1920, height: 1280 },
+  development: { width: 1913, height: 822 },
+};
+
 /** One of the four division pages — Architecture, Construction, Interiors, Development. */
 export default function ServicePage({ service }: { service: ServiceKey }) {
   const { t } = useLanguage();
   const s = t.services[service];
+  const size = SERVICE_IMAGE_SIZE[service];
 
   return (
     <>
@@ -21,9 +29,10 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
         className="page-image"
         src={image[service]}
         alt={s.title}
-        width={1916}
-        height={821}
+        width={size.width}
+        height={size.height}
         sizes="100vw"
+        priority
       />
 
       <section className="section">

@@ -163,6 +163,21 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
         "src": "/Reference/La resina, basement renovation/After/IMG_7288 - stor.jpeg",
         "stage": "after",
         "kind": "image"
+      },
+      {
+        "src": "/Reference/La resina, basement renovation/After/Black wine display wall with ladder-1.png",
+        "stage": "after",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/La resina, basement renovation/After/Cinema Chairs Facing a Backlit Marble Bar-2.png",
+        "stage": "after",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/La resina, basement renovation/After/Crisp Gray Wardrobe Hallway-3.png",
+        "stage": "after",
+        "kind": "image"
       }
     ]
   },
