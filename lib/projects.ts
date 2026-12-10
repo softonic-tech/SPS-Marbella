@@ -163,21 +163,6 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
         "src": "/Reference/La resina, basement renovation/After/AI-cinema.jpeg",
         "stage": "after",
         "kind": "image"
-      },
-      {
-        "src": "/Reference/La resina, basement renovation/After/Crisp Gray Wardrobe Hallway-3.png",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/La resina, basement renovation/After/Black wine display wall with ladder-1.png",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7288 - stor.jpeg",
-        "stage": "after",
-        "kind": "image"
       }
     ]
   },
@@ -456,95 +441,6 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
       {
         "src": "/Reference/Los-Arqueros-photos/Los-Arqueros-41.webp",
         "stage": "photos",
-        "kind": "image"
-      }
-    ]
-  },
-  {
-    "id": "monte-halcones",
-    "name": "Monte Halcones",
-    "kind": "extension",
-    "category": "construction",
-    "cover": "/Reference/Monte halcones, extension & renovation/After/9392cebe-6b3a-45fb-b3af-59f0ffe5e9f6.JPG",
-    "media": [
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/4934919B-58C2-4AA3-8C0F-9634A872A958 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/580A655C-A555-4E83-B4D1-EE7E96DA494E - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/81FF51AA-6FD6-422C-9787-99EFE9603DD6 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/After/9392cebe-6b3a-45fb-b3af-59f0ffe5e9f6.JPG",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/After/9c807c19-c8ec-40a4-afed-8af8bb417871.JPG",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/After/bd9d8201-9588-47c1-922b-505a2178ad12.JPG",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/After/ca0855fe-d8de-4902-8df0-1b0d3e5cc7ca.JPG",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/After/fb09e53f-e1c7-431f-992d-84b6d2639a56.JPG",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/After/fcd01da0-9e62-415a-8790-ebbb7760249f.JPG",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/IMG_0146 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/IMG_7091 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/IMG_7322 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/IMG_7989 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/IMG_9729 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/IMG_9744 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Monte halcones, extension & renovation/Before/IMG_9885 - stor.jpeg",
-        "stage": "before",
         "kind": "image"
       }
     ]
