@@ -587,11 +587,6 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
         "kind": "image"
       },
       {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5042.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
         "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_WA_01.jpeg",
         "stage": "after",
         "kind": "image"
