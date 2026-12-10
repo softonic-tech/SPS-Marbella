@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import ArrowButton from '@/components/ui/ArrowButton';
 import ContactBand from '@/components/ui/ContactBand';
 import PageHero from '@/components/ui/PageHero';
+import SoftImage from '@/components/ui/SoftImage';
 import { useLanguage } from '@/lib/LanguageContext';
 import { image } from '@/lib/site';
 import type { ServiceKey } from '@/lib/i18n/types';
@@ -25,7 +25,7 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
     <>
       <PageHero eyebrow={s.k} title={s.title} description={s.lead} />
 
-      <Image
+      <SoftImage
         className="page-image"
         src={image[service]}
         alt={s.title}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Header from '@/components/Header';
+import RouteProgress from '@/components/ui/RouteProgress';
 import { LanguageProvider } from '@/lib/LanguageContext';
 
 // Stylesheet order mirrors the cascade of the approved index.html.
@@ -15,6 +16,7 @@ import '@/styles/08-home-editorial.css';
 import '@/styles/09-editorial-responsive.css';
 import '@/styles/10-final-overrides.css';
 import '@/styles/12-projects.css';
+import '@/styles/13-motion.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
@@ -92,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <LanguageProvider>
+          <RouteProgress />
           <Header />
           <main id="app">{children}</main>
         </LanguageProvider>

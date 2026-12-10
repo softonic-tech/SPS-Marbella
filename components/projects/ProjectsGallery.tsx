@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import PageHero from '@/components/ui/PageHero';
+import SoftImg from '@/components/ui/SoftImg';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { ServiceKey } from '@/lib/i18n/types';
 import {
@@ -131,8 +132,8 @@ export default function ProjectsGallery() {
                       aria-pressed={project.id === active.id}
                       onClick={() => openProject(project)}
                     >
-                      <span className="project-index-thumb">
-                        <img src={`/project-thumbs/${project.id}.jpg`} alt="" />
+                      <span className="project-index-thumb soft-media">
+                        <SoftImg src={`/project-thumbs/${project.id}.jpg`} alt="" />
                       </span>
                       <span className="project-index-copy">
                         <strong>{project.name}</strong>
@@ -143,9 +144,9 @@ export default function ProjectsGallery() {
                 ))}
               </ul>
 
-              <div>
-                <div className="project-hero-photo">
-                  <img src={active.cover} alt={active.name} fetchPriority="high" />
+              <div key={active.id} className="media-swap">
+                <div className="project-hero-photo soft-media">
+                  <SoftImg src={active.cover} alt={active.name} fetchPriority="high" />
                 </div>
                 <div className="project-hero-copy">
                   <span className="eyebrow">{t.nav[active.category]}</span>
@@ -177,7 +178,7 @@ export default function ProjectsGallery() {
                   </div>
                 )}
 
-                <div className="project-grid">
+                <div className="project-grid media-swap" key={currentStage}>
                   {shown.map((item) =>
                     item.kind === 'video' ? (
                       <div className="project-video" key={item.src}>
@@ -187,10 +188,10 @@ export default function ProjectsGallery() {
                       <button
                         key={item.src}
                         type="button"
-                        className="project-shot"
+                        className="project-shot soft-media"
                         onClick={() => setLightbox(images.findIndex((image) => image.src === item.src))}
                       >
-                        <img
+                        <SoftImg
                           src={item.src}
                           alt={`${active.name}, ${t.projectStudio[currentStage]}`}
                           loading="lazy"
@@ -218,8 +219,9 @@ export default function ProjectsGallery() {
               {t.projectStudio.close}
             </button>
           </div>
-          <div className="project-lightbox-frame">
-            <img
+          <div className="project-lightbox-frame soft-media">
+            <SoftImg
+              key={lightboxImage.src}
               src={lightboxImage.src}
               alt={`${active.name}, ${t.projectStudio[currentStage]}`}
               decoding="async"

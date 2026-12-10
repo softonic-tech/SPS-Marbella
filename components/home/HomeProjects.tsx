@@ -1,8 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import Reveal from '@/components/ui/Reveal';
+import SoftImage from '@/components/ui/SoftImage';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { ServiceKey } from '@/lib/i18n/types';
 import { image } from '@/lib/site';
@@ -52,7 +52,7 @@ export default function HomeProjects() {
           {FEATURED.map((project, i) => (
             <Reveal as="article" className="home-project" key={project.src}>
               <Link href={`/${project.category}`}>
-                <Image
+                <SoftImage
                   src={project.src}
                   alt={t.projectLabels[i]}
                   width={project.width}

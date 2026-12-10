@@ -1,0 +1,103 @@
+/* =========================================================================
+   13 — Soft page transitions, route progress, and image fade-in.
+   ========================================================================= */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes route-progress-run {
+  0% { transform: scaleX(.08); opacity: 1; }
+  40% { transform: scaleX(.55); }
+  80% { transform: scaleX(.82); }
+  100% { transform: scaleX(.92); }
+}
+
+@keyframes route-progress-done {
+  to { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes soft-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.page-shell {
+  animation: page-enter .48s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #a99073, #5e4d3d);
+  animation: route-progress-run .9s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.route-progress.done {
+  animation: route-progress-done .28s ease forwards;
+}
+
+.soft-img {
+  opacity: 0;
+  transition: opacity .55s cubic-bezier(.22, 1, .36, 1);
+}
+
+.soft-img.is-loaded {
+  opacity: 1;
+}
+
+.soft-media {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(231, 223, 212, .9) 25%,
+      rgba(243, 235, 225, .95) 40%,
+      rgba(231, 223, 212, .9) 55%
+    );
+  background-size: 220% 100%;
+  animation: soft-shimmer 1.35s ease infinite;
+}
+
+.soft-media.is-loaded,
+.soft-media:has(.soft-img.is-loaded) {
+  animation: none;
+  background: transparent;
+}
+
+.media-swap {
+  animation: page-enter .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell,
+  .media-swap {
+    animation: none;
+  }
+
+  .route-progress {
+    display: none;
+  }
+
+  .soft-img {
+    opacity: 1;
+    transition: none;
+  }
+
+  .soft-media {
+    animation: none;
+    background: transparent;
+  }
+}

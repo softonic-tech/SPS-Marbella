@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import Reveal from '@/components/ui/Reveal';
+import SoftImage from '@/components/ui/SoftImage';
 import StatsRow from './StatsRow';
 import { useLanguage } from '@/lib/LanguageContext';
 
@@ -22,7 +22,7 @@ export default function FounderProfile() {
     <section className="founder">
       <div className="shell founder-grid">
         <Reveal as="figure" className="founder-portrait">
-          <Image
+          <SoftImage
             src="/assets/sam-kader.jpg"
             alt="Sam Kader, founder of SPS Marbella"
             width={1278}
