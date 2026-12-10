@@ -97,7 +97,7 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
     "name": "La Resina",
     "kind": "basement",
     "category": "interiors",
-    "cover": "/Reference/La resina, basement renovation/After/IMG_7667 - stor.jpeg",
+    "cover": "/Reference/La resina, basement renovation/After/AI-cinema.jpeg",
     "media": [
       {
         "src": "/Reference/La resina, basement renovation/Before/D228D731-FC4E-48AB-945B-E22A2D2A96E8 - stor.jpeg",
@@ -145,22 +145,27 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
         "kind": "image"
       },
       {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7667 - stor.jpeg",
+        "src": "/Reference/La resina, basement renovation/After/AI-bedroom.jpeg",
         "stage": "after",
         "kind": "image"
       },
       {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7797 - stor.jpeg",
+        "src": "/Reference/La resina, basement renovation/After/AI-bathroom.jpeg",
         "stage": "after",
         "kind": "image"
       },
       {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7289 - stor.jpeg",
+        "src": "/Reference/La resina, basement renovation/After/AI-bar.jpeg",
         "stage": "after",
         "kind": "image"
       },
       {
-        "src": "/Reference/La resina, basement renovation/After/IMG_7288 - stor.jpeg",
+        "src": "/Reference/La resina, basement renovation/After/AI-cinema.jpeg",
+        "stage": "after",
+        "kind": "image"
+      },
+      {
+        "src": "/Reference/La resina, basement renovation/After/Crisp Gray Wardrobe Hallway-3.png",
         "stage": "after",
         "kind": "image"
       },
@@ -170,12 +175,7 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
         "kind": "image"
       },
       {
-        "src": "/Reference/La resina, basement renovation/After/Cinema Chairs Facing a Backlit Marble Bar-2.png",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/La resina, basement renovation/After/Crisp Gray Wardrobe Hallway-3.png",
+        "src": "/Reference/La resina, basement renovation/After/IMG_7288 - stor.jpeg",
         "stage": "after",
         "kind": "image"
       }
