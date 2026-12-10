@@ -554,95 +554,15 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
     "name": "Spånga",
     "kind": "extension",
     "category": "construction",
-    "cover": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5005.jpeg",
+    "cover": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5036.jpeg",
     "media": [
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_2717 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_2865 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_3030 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_3274 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/Before/IMG_3524 - stor.jpeg",
-        "stage": "before",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5002.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5005.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
       {
         "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5036.jpeg",
         "stage": "after",
         "kind": "image"
       },
       {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5037.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5038.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5039.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5040.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5041.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
         "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5042.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5043.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5044.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_5053.jpeg",
-        "stage": "after",
-        "kind": "image"
-      },
-      {
-        "src": "/Reference/Spa╠ènga, extension & renovation/After/IMG_7735.jpeg",
         "stage": "after",
         "kind": "image"
       }
