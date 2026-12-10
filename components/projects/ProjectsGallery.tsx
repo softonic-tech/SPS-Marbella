@@ -13,15 +13,21 @@ import { SERVICE_KEYS } from '@/lib/site';
 
 type Filter = 'all' | ServiceKey;
 
-const STAGE_TABS: readonly ProjectStage[] = ['before', 'photos', 'after', 'during'];
-const STAGE_PREFERENCE: readonly ProjectStage[] = ['photos', 'after', 'during', 'before'];
+/** UI tabs: Before → During → After. Media tagged `photos` shows under After. */
+const STAGE_TABS = ['before', 'during', 'after'] as const;
+type StageTab = (typeof STAGE_TABS)[number];
+const STAGE_PREFERENCE: readonly StageTab[] = ['after', 'during', 'before'];
 
-function stagesOf(project: ClientProject): ProjectStage[] {
-  const present = new Set(project.media.map((item) => item.stage));
+function displayStage(stage: ProjectStage): StageTab {
+  return stage === 'photos' ? 'after' : stage;
+}
+
+function stagesOf(project: ClientProject): StageTab[] {
+  const present = new Set(project.media.map((item) => displayStage(item.stage)));
   return STAGE_TABS.filter((stage) => present.has(stage));
 }
 
-function preferredStage(stages: readonly ProjectStage[]): ProjectStage {
+function preferredStage(stages: readonly StageTab[]): StageTab {
   return STAGE_PREFERENCE.find((stage) => stages.includes(stage)) ?? stages[0];
 }
 
@@ -29,7 +35,7 @@ export default function ProjectsGallery() {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<Filter>('all');
   const [activeId, setActiveId] = useState(CLIENT_PROJECTS[0].id);
-  const [stage, setStage] = useState<ProjectStage>(() => preferredStage(stagesOf(CLIENT_PROJECTS[0])));
+  const [stage, setStage] = useState<StageTab>(() => preferredStage(stagesOf(CLIENT_PROJECTS[0])));
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   const usedCategories = useMemo(
@@ -53,7 +59,9 @@ export default function ProjectsGallery() {
   const active = visible.find((project) => project.id === activeId) ?? visible[0];
   const stages = active ? stagesOf(active) : [];
   const currentStage = active && stages.includes(stage) ? stage : stages[0];
-  const shown = active ? active.media.filter((item) => item.stage === currentStage) : [];
+  const shown = active
+    ? active.media.filter((item) => displayStage(item.stage) === currentStage)
+    : [];
   const images = shown.filter((item) => item.kind === 'image');
 
   useEffect(() => {

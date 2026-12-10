@@ -118,7 +118,7 @@ export const sv: Translation = {
     before: 'Före',
     during: 'Under',
     after: 'Efter',
-    photos: 'Fotografier',
+    photos: 'Efter',
     close: 'Stäng',
     previous: 'Föregående',
     next: 'Nästa',

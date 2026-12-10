@@ -7,7 +7,7 @@ export const STAGE_LABEL: Record<ProjectStage, string> = {
   before: 'Before',
   during: 'During',
   after: 'After',
-  photos: 'Photographs',
+  photos: 'After',
 };
 
 export function projectById(id: string): ClientProject | null {

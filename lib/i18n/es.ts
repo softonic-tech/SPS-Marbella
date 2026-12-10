@@ -119,7 +119,7 @@ export const es: Translation = {
     before: 'Antes',
     during: 'Durante',
     after: 'Después',
-    photos: 'Fotografías',
+    photos: 'Después',
     close: 'Cerrar',
     previous: 'Anterior',
     next: 'Siguiente',

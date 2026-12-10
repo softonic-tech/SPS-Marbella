@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { CLIENT_PROJECTS, type ClientProject, type ProjectStage } from '@/lib/projects';
 import { MAX_PROJECT_PHOTOS, STAGE_LABEL } from '@/lib/social/project-posts';
 
-const STAGES: readonly ProjectStage[] = ['before', 'photos', 'after', 'during'];
+const STAGES = ['before', 'during', 'after'] as const;
+type StageTab = (typeof STAGES)[number];
 
 const KIND_LABEL = {
   newBuild: 'New build',
@@ -20,8 +21,12 @@ const CATEGORY_LABEL = {
   development: 'Development',
 } as const;
 
-function stagesOf(project: ClientProject) {
-  const present = new Set(project.media.map((item) => item.stage));
+function displayStage(stage: ProjectStage): StageTab {
+  return stage === 'photos' ? 'after' : stage;
+}
+
+function stagesOf(project: ClientProject): StageTab[] {
+  const present = new Set(project.media.map((item) => displayStage(item.stage)));
   return STAGES.filter((stage) => present.has(stage));
 }
 
@@ -41,7 +46,7 @@ export default function AdminProjectPublisher({
   onBanner,
 }: Props) {
   const [projectId, setProjectId] = useState(CLIENT_PROJECTS[0]?.id ?? '');
-  const [stage, setStage] = useState<ProjectStage>(() => stagesOf(CLIENT_PROJECTS[0])[0] ?? 'photos');
+  const [stage, setStage] = useState<StageTab>(() => stagesOf(CLIENT_PROJECTS[0])[0] ?? 'after');
   const [selected, setSelected] = useState<string[]>([]);
   const [caption, setCaption] = useState(
     CLIENT_PROJECTS[0]
@@ -54,7 +59,9 @@ export default function AdminProjectPublisher({
   const project = CLIENT_PROJECTS.find((item) => item.id === projectId) ?? CLIENT_PROJECTS[0];
   const stages = project ? stagesOf(project) : [];
   const currentStage = stages.includes(stage) ? stage : stages[0];
-  const shown = project ? project.media.filter((item) => item.stage === currentStage) : [];
+  const shown = project
+    ? project.media.filter((item) => displayStage(item.stage) === currentStage)
+    : [];
   const stageImages = shown.filter((item) => item.kind === 'image');
 
   const selectedCount = useMemo(() => {
@@ -65,7 +72,7 @@ export default function AdminProjectPublisher({
 
   const chooseProject = (next: ClientProject) => {
     setProjectId(next.id);
-    setStage(stagesOf(next)[0] ?? 'photos');
+    setStage(stagesOf(next)[0] ?? 'after');
     setSelected([]);
     setCaption(`${next.name}\n${KIND_LABEL[next.kind]} · ${CATEGORY_LABEL[next.category]}\n\nSPS Marbella`);
   };

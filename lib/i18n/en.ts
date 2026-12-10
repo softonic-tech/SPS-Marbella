@@ -120,7 +120,7 @@ export const en: Translation = {
     before: 'Before',
     during: 'During',
     after: 'After',
-    photos: 'Photographs',
+    photos: 'After',
     close: 'Close',
     previous: 'Previous',
     next: 'Next',
