@@ -5,7 +5,9 @@ import Link from 'next/link';
 import Reveal from '@/components/ui/Reveal';
 import { useLanguage } from '@/lib/LanguageContext';
 import type { ServiceKey } from '@/lib/i18n/types';
+import { image } from '@/lib/site';
 
+/** Same assets as each service page hero (`image[service]` in lib/site.ts). */
 const FEATURED: readonly {
   src: string;
   width: number;
@@ -13,21 +15,21 @@ const FEATURED: readonly {
   category: ServiceKey;
 }[] = [
   {
-    src: '/assets/home-villa.jpg',
-    width: 1920,
-    height: 1440,
+    src: image.architecture,
+    width: 1916,
+    height: 821,
     category: 'architecture',
   },
   {
-    src: '/assets/home-cinema.jpg',
-    width: 1024,
-    height: 768,
+    src: image.interiors,
+    width: 1828,
+    height: 860,
     category: 'interiors',
   },
   {
-    src: '/assets/home-living.jpg',
-    width: 1920,
-    height: 1440,
+    src: image.construction,
+    width: 1916,
+    height: 821,
     category: 'construction',
   },
 ];

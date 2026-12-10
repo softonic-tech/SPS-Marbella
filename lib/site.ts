@@ -55,8 +55,8 @@ export const CONTACT_PHONE_TEL = '+46762500172';
 export const CONTACT_WHATSAPP = 'https://wa.me/46762500172';
 
 /**
- * Department photography lives in /public/assets. Project tiles still use
- * representative imagery until SPS project photos are available.
+ * Division photography in /public/assets.
+ * These are the service-page heroes and the matching homepage section tiles.
  */
 export const image = {
   hero: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=88',
