@@ -69,32 +69,32 @@
 
 .site-header.home-view .menu-toggle {
   color: #5e4d3d;
-  font-size: 21px;
-  line-height: 1;
-  padding: 4px 0 4px 6px;
 }
 
 .site-header.home-view .main-nav.open {
-  display: flex;
   position: absolute;
   top: 86px;
   right: 3.75vw;
   left: auto;
   width: 260px;
   margin: 0;
-  padding: 20px 25px;
+  padding: 14px 22px 18px;
   flex-direction: column;
   align-items: stretch;
   gap: 0;
   background: rgba(244, 226, 207, .96);
-  border: 1px solid rgba(91, 69, 49, .18);
-  box-shadow: 0 20px 50px rgba(77, 55, 35, .13);
+  border: 1px solid rgba(91, 69, 49, .16);
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 20px 48px rgba(77, 55, 35, .14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 .site-header.home-view .main-nav.open a {
   display: block;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(91, 69, 49, .13);
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(91, 69, 49, .12);
 }
+.site-header.home-view .main-nav.open a:last-child { border-bottom: 0; }
 
 /* --- Editorial hero ------------------------------------------------------ */
 

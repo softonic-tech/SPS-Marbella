@@ -163,6 +163,11 @@ const PROJECTS_UNORDERED: readonly ClientProject[] = [
         "src": "/Reference/La resina, basement renovation/After/AI-cinema.jpeg",
         "stage": "after",
         "kind": "image"
+      },
+      {
+        "src": "/Reference/La resina, basement renovation/After/wine-display-wall.jpeg",
+        "stage": "after",
+        "kind": "image"
       }
     ]
   },

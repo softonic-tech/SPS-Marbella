@@ -114,4 +114,31 @@ button { color: inherit; }
 .lang button { border: 0; background: none; padding: 5px; cursor: pointer; color: #98938a; }
 .lang button.active { color: var(--ink); border-bottom: 1px solid var(--taupe); }
 
-.menu-toggle { display: none; background: none; border: 0; font-size: 23px; cursor: pointer; }
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #5e4d3d;
+  cursor: pointer;
+}
+.menu-toggle span {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1),
+              opacity .22s ease,
+              top .34s cubic-bezier(.22, 1, .36, 1);
+}
+.menu-toggle span:nth-child(1) { top: 8px; }
+.menu-toggle span:nth-child(2) { top: 13px; }
+.menu-toggle span:nth-child(3) { top: 18px; }
+.menu-toggle.open span:nth-child(1) { top: 13px; transform: rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(.4); }
+.menu-toggle.open span:nth-child(3) { top: 13px; transform: rotate(-45deg); }

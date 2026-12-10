@@ -25,22 +25,25 @@
     top: 76px;
     left: 16px;
     right: 16px;
-    padding: 18px 20px 24px;
-    background: rgba(246, 240, 230, .98);
-    border: 1px solid rgba(106, 89, 72, .16);
-    border-radius: 0 0 18px 18px;
-    box-shadow: 0 18px 45px rgba(82, 63, 43, .12);
+    width: auto;
+    padding: 10px 20px 18px;
+    background: rgba(246, 240, 230, .97);
+    border: 1px solid rgba(106, 89, 72, .14);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 18px 42px rgba(82, 63, 43, .12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
   .site-header .main-nav a[data-route="home"],
   .site-header .main-nav a[data-route="contact"] { display: block; }
-  .site-header .main-nav a { font-size: 9px; padding: 10px 0; }
+  .site-header .main-nav a { font-size: 9px; padding: 13px 0; }
 
   .header-contact { display: none; }
   .site-header .header-actions { gap: 13px; }
   .site-header .lang { gap: 2px; }
   .site-header .lang button { font-size: 8px; }
   .site-header .lang button + button:before { margin-right: 5px; }
-  .menu-toggle { font-size: 21px; color: #5e4d3d; padding: 4px 0 4px 6px; }
+  .menu-toggle { color: #5e4d3d; }
 
   .site-header.home-view .lang { display: flex; }
 
@@ -53,7 +56,12 @@
     padding: 0;
   }
 
-  .site-header.home-view .main-nav.open { top: 76px; left: 16px; right: 16px; width: auto; }
+  .site-header.home-view .main-nav.open {
+    top: 76px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
 
   .hero-identity { top: 77px; }
   .hero-identity-mark { font-size: 68px; }

@@ -74,13 +74,15 @@ export default function Header() {
           </Link>
           <button
             type="button"
-            className="menu-toggle"
+            className={menuOpen ? 'menu-toggle open' : 'menu-toggle'}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mainNav"
             onClick={() => setOpenedOn((opened) => (opened === pathname ? null : pathname))}
           >
-            {menuOpen ? '×' : '☰'}
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
           </button>
         </div>
       </div>
