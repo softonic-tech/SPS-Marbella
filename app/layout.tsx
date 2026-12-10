@@ -52,9 +52,9 @@ export const metadata: Metadata = {
     url: '/',
     images: [
       {
-        url: '/assets/home-cinema.jpg',
-        width: 1024,
-        height: 768,
+        url: '/assets/sps-hero-selected-clean.png',
+        width: 1672,
+        height: 941,
         alt: 'SPS Marbella — architecture, construction, interiors and development',
       },
     ],
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SPS Marbella — One vision. Four divisions.',
     description,
-    images: ['/assets/home-cinema.jpg'],
+    images: ['/assets/sps-hero-selected-clean.png'],
   },
   robots: { index: true, follow: true },
 };

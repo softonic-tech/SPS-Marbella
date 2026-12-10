@@ -13,8 +13,8 @@ import { SERVICE_KEYS } from '@/lib/site';
 
 type Filter = 'all' | ServiceKey;
 
-const STAGE_TABS: readonly ProjectStage[] = ['before', 'during', 'after', 'photos'];
-const STAGE_PREFERENCE: readonly ProjectStage[] = ['after', 'photos', 'during', 'before'];
+const STAGE_TABS: readonly ProjectStage[] = ['before', 'photos', 'after', 'during'];
+const STAGE_PREFERENCE: readonly ProjectStage[] = ['photos', 'after', 'during', 'before'];
 
 function stagesOf(project: ClientProject): ProjectStage[] {
   const present = new Set(project.media.map((item) => item.stage));

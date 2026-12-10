@@ -11,7 +11,18 @@ export default function HomePage() {
     <>
       {/* The hero artwork is a CSS background so each breakpoint keeps its own
           approved crop; preloading the matching file keeps it the LCP image. */}
-      <link rel="preload" as="image" href="/assets/home-cinema.jpg" />
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/sps-hero-selected-clean.png"
+        media="(min-width: 781px)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/assets/sps-hero-mobile-selected.png"
+        media="(max-width: 780px)"
+      />
 
       <HeroSection />
 

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { CLIENT_PROJECTS, type ClientProject, type ProjectStage } from '@/lib/projects';
 import { MAX_PROJECT_PHOTOS, STAGE_LABEL } from '@/lib/social/project-posts';
 
-const STAGES: readonly ProjectStage[] = ['before', 'during', 'after', 'photos'];
+const STAGES: readonly ProjectStage[] = ['before', 'photos', 'after', 'during'];
 
 const KIND_LABEL = {
   newBuild: 'New build',
