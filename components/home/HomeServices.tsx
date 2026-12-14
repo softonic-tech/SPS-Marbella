@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import Reveal from '@/components/ui/Reveal';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useLocalizedHref } from '@/lib/useLocalizedHref';
 import { SERVICE_KEYS } from '@/lib/site';
 
 export default function HomeServices() {
   const { t } = useLanguage();
+  const { href } = useLocalizedHref();
 
   return (
     <section className="home-services">
@@ -21,7 +23,7 @@ export default function HomeServices() {
 
         <Reveal className="simple-services">
           {SERVICE_KEYS.map((key) => (
-            <Link className="simple-service" href={`/${key}`} key={key}>
+            <Link className="simple-service" href={href(key)} key={key}>
               <h3>{t.nav[key]}</h3>
               <p>{t.services[key].lead}</p>
               <span className="go">—</span>

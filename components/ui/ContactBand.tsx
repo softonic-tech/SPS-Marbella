@@ -2,6 +2,7 @@
 
 import ArrowButton from './ArrowButton';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useLocalizedHref } from '@/lib/useLocalizedHref';
 
 /**
  * Dark call-to-action band that closes the inner pages.
@@ -10,6 +11,8 @@ import { useLanguage } from '@/lib/LanguageContext';
  */
 export default function ContactBand({ withBody = false }: { withBody?: boolean }) {
   const { t } = useLanguage();
+  const { href } = useLocalizedHref();
+  const contactHref = href('contact');
 
   return (
     <section className="contact-band">
@@ -21,10 +24,10 @@ export default function ContactBand({ withBody = false }: { withBody?: boolean }
         {withBody ? (
           <div>
             <p>{t.contactBody}</p>
-            <ArrowButton href="/contact">{t.contactUs}</ArrowButton>
+            <ArrowButton href={contactHref}>{t.contactUs}</ArrowButton>
           </div>
         ) : (
-          <ArrowButton href="/contact">{t.contactUs}</ArrowButton>
+          <ArrowButton href={contactHref}>{t.contactUs}</ArrowButton>
         )}
       </div>
     </section>

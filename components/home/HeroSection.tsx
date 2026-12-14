@@ -3,6 +3,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useLocalizedHref } from '@/lib/useLocalizedHref';
 import type { ServiceKey } from '@/lib/i18n/types';
 
 /**
@@ -41,6 +42,7 @@ function Tagline({ text }: { text: string }) {
  */
 export default function HeroSection() {
   const { t } = useLanguage();
+  const { href } = useLocalizedHref();
 
   return (
     <section className="editorial-hero" aria-label="SPS Marbella — one vision, four divisions">
@@ -55,7 +57,7 @@ export default function HeroSection() {
 
       <nav className="hero-divisions" aria-label="SPS divisions">
         {t.divisions.map(([key, label, tagline]) => (
-          <Link className="hero-division" href={`/${key}`} key={key}>
+          <Link className="hero-division" href={href(key)} key={key}>
             <span className="hero-division-icon">
               <svg viewBox="0 0 40 40" aria-hidden="true">
                 <path d={divisionIcons[key]} />

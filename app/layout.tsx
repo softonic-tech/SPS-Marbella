@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import Header from '@/components/Header';
-import RouteProgress from '@/components/ui/RouteProgress';
-import { LanguageProvider } from '@/lib/LanguageContext';
+import { headers } from 'next/headers';
 
 // Stylesheet order mirrors the cascade of the approved index.html.
 // Do not reorder — several blocks deliberately override earlier ones.
@@ -21,33 +19,34 @@ import '@/styles/13-motion.css';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 const description =
-  'SPS Marbella brings architecture, construction, interiors and development together in one considered, all-inclusive service.';
+  'Luxury villa renovations, new builds, architecture and interior design in Marbella and Costa del Sol. One experienced team from concept to completion.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'SPS Marbella — One vision. Four divisions.',
-    template: '%s — SPS Marbella',
+    default: 'Luxury Construction & Renovation Marbella | SPS',
+    template: '%s | SPS Marbella',
   },
   description,
   applicationName: 'SPS Marbella',
   keywords: [
     'SPS Marbella',
-    'Marbella architecture',
-    'Marbella construction',
-    'villa renovation Marbella',
-    'interior design Marbella',
-    'property development Costa del Sol',
+    'Construction company Marbella',
+    'Villa renovation Marbella',
+    'Luxury renovation Marbella',
+    'Builders Marbella',
+    'Interior design Marbella',
+    'Property development Marbella',
+    'Builders Costa del Sol',
   ],
   authors: [{ name: 'SPS Marbella' }],
-  alternates: {
-    canonical: '/',
-    languages: { en: '/', es: '/', sv: '/' },
-  },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: 'website',
     siteName: 'SPS Marbella',
-    title: 'SPS Marbella — One vision. Four divisions.',
+    title: 'Luxury Construction & Renovation Marbella | SPS',
     description,
     locale: 'en',
     alternateLocale: ['es', 'sv'],
@@ -57,13 +56,13 @@ export const metadata: Metadata = {
         url: '/assets/sps-hero-selected-clean.png',
         width: 1672,
         height: 941,
-        alt: 'SPS Marbella — architecture, construction, interiors and development',
+        alt: 'SPS Marbella — luxury construction and villa renovation in Marbella',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SPS Marbella — One vision. Four divisions.',
+    title: 'Luxury Construction & Renovation Marbella | SPS',
     description,
     images: ['/assets/sps-hero-selected-clean.png'],
   },
@@ -76,29 +75,22 @@ export const viewport: Viewport = {
   themeColor: '#f5f1e9',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const headerStore = await headers();
+  const locale = headerStore.get('x-locale') ?? 'en';
+
   return (
-    <html lang="en">
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Playfair Display + DM Sans, loaded exactly as the approved build does.
-            The lint rule below targets the Pages Router, where a <link> in a page
-            would only apply to that page; here it lives in the root layout, so it
-            applies site-wide. See the README for switching to next/font. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
         />
       </head>
-      <body>
-        <LanguageProvider>
-          <RouteProgress />
-          <Header />
-          <main id="app">{children}</main>
-        </LanguageProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

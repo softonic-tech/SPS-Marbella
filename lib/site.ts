@@ -1,4 +1,6 @@
 import type { RouteKey, ServiceKey } from './i18n/types';
+import { parsePublicPath, localizedHref } from './i18n/paths';
+import type { Language } from './i18n';
 
 /**
  * Navigation order, matching the approved site.
@@ -23,26 +25,26 @@ export const SERVICE_KEYS: readonly ServiceKey[] = [
   'development',
 ];
 
-/** Maps a route key to its Next.js path. */
-export function routeHref(route: RouteKey): string {
-  return route === 'home' ? '/' : `/${route}`;
+/** Maps a route key to its Next.js path (English / default locale). */
+export function routeHref(route: RouteKey, locale: Language = 'en'): string {
+  return localizedHref(locale, route);
 }
 
 /** Maps a pathname back to a route key (used for the active nav state). */
 export function routeFromPathname(pathname: string): RouteKey {
-  const segment = pathname.split('/').filter(Boolean)[0];
-  if (!segment) return 'home';
-  return (NAV_ROUTES as readonly string[]).includes(segment) ? (segment as RouteKey) : 'home';
+  const { route, landingSlug } = parsePublicPath(pathname);
+  if (landingSlug) return 'home';
+  return route;
+}
+
+export function localeFromPathname(pathname: string): Language {
+  return parsePublicPath(pathname).locale;
 }
 
 /**
  * Header brand treatment.
  *  - 'logo'     renders the supplied SPS lockup
- *               (public/assets/sps-logo-mark.png — the supplied sps-logo.png
- *               with its flat beige plate knocked out so the mark sits directly
- *               on the page background, as the typographic version did)
  *  - 'wordmark' renders the typographic SPS / MARBELLA mark from the original HTML
- * Both occupy the identical 104 × 72 brand box, so the header layout is unchanged.
  */
 export const HEADER_BRAND: 'logo' | 'wordmark' = 'logo';
 

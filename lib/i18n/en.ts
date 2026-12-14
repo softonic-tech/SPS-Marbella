@@ -19,6 +19,7 @@ export const en: Translation = {
   discover: 'Discover SPS',
   heroNote: 'Made for living beautifully · Marbella',
   introEyebrow: 'A SINGLE, CONSIDERED VISION',
+  homeH1: 'Luxury Construction & Villa Renovation in Marbella',
   introTitle: 'Four disciplines. One trusted partner.',
   introText:
     'From the first architectural sketch to the last piece of custom furniture, SPS Marbella brings every part of your project together. One team, one point of contact, and a complete home shaped around the way you want to live.',

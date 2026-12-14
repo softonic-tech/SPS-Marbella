@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Reveal from '@/components/ui/Reveal';
 import SoftImage from '@/components/ui/SoftImage';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useLocalizedHref } from '@/lib/useLocalizedHref';
 import type { ServiceKey } from '@/lib/i18n/types';
 import { image } from '@/lib/site';
 
@@ -36,6 +37,7 @@ const FEATURED: readonly {
 
 export default function HomeProjects() {
   const { t } = useLanguage();
+  const { href } = useLocalizedHref();
 
   return (
     <section className="home-projects">
@@ -51,7 +53,7 @@ export default function HomeProjects() {
         <div className="home-project-grid">
           {FEATURED.map((project, i) => (
             <Reveal as="article" className="home-project" key={project.src}>
-              <Link href={`/${project.category}`}>
+              <Link href={href(project.category)}>
                 <SoftImage
                   src={project.src}
                   alt={t.projectLabels[i]}
@@ -68,7 +70,7 @@ export default function HomeProjects() {
           ))}
         </div>
 
-        <Link className="text-link home-projects-more" href="/projects">
+        <Link className="text-link home-projects-more" href={href('projects')}>
           {t.allProjects}
         </Link>
       </div>

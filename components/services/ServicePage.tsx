@@ -5,6 +5,7 @@ import ContactBand from '@/components/ui/ContactBand';
 import PageHero from '@/components/ui/PageHero';
 import SoftImage from '@/components/ui/SoftImage';
 import { useLanguage } from '@/lib/LanguageContext';
+import { useLocalizedHref } from '@/lib/useLocalizedHref';
 import { image } from '@/lib/site';
 import type { ServiceKey } from '@/lib/i18n/types';
 
@@ -18,6 +19,7 @@ const SERVICE_IMAGE_SIZE: Record<ServiceKey, { width: number; height: number }> 
 /** One of the four division pages — Architecture, Construction, Interiors, Development. */
 export default function ServicePage({ service }: { service: ServiceKey }) {
   const { t } = useLanguage();
+  const { href } = useLocalizedHref();
   const s = t.services[service];
   const size = SERVICE_IMAGE_SIZE[service];
 
@@ -56,7 +58,7 @@ export default function ServicePage({ service }: { service: ServiceKey }) {
           <div className="eyebrow">{t.nav.development}</div>
           <h2 className="serif">{t.investorTitle}</h2>
           <p>{t.investorText}</p>
-          <ArrowButton href="/contact">{t.contactUs}</ArrowButton>
+          <ArrowButton href={href('contact')}>{t.contactUs}</ArrowButton>
         </section>
       )}
 

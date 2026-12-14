@@ -132,11 +132,13 @@
 
   .home-index { margin-bottom: 24px; }
 
-  .home-intro h2,
+  .home-intro h1,
   .home-services h2,
   .home-method h2,
   .home-projects h2,
-  .home-contact h2 { font-size: clamp(39px, 12vw, 57px); }
+  .home-contact h2 { font-size: clamp(36px, 10vw, 54px); }
+
+  .home-intro-lead { max-width: none; font-size: clamp(20px, 5.5vw, 28px); }
 
   .home-intro-copy { padding-top: 0; }
   .home-intro-copy p { font-size: 13px; line-height: 1.8; }

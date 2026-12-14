@@ -6,24 +6,22 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from '@/lib/LanguageContext';
-import { HEADER_BRAND, NAV_ROUTES, routeFromPathname, routeHref } from '@/lib/site';
+import { useLocalizedHref } from '@/lib/useLocalizedHref';
+import { parsePublicPath } from '@/lib/i18n/paths';
+import { HEADER_BRAND, NAV_ROUTES } from '@/lib/site';
 
 /**
  * Site header.
  *
  * `home-view` marks the landing page so the menu can drop over the hero.
- * The class lives on the header element (see the note at the top of styles/07)
- * and is derived from the route, so it is correct in the server-rendered HTML.
  */
 export default function Header() {
   const { t } = useLanguage();
+  const { href } = useLocalizedHref();
   const pathname = usePathname();
-  const route = routeFromPathname(pathname);
-  const isHome = route === 'home';
+  const { route, landingSlug } = parsePublicPath(pathname);
+  const isHome = route === 'home' && !landingSlug;
 
-  // The approved site closes the drawer on every navigation. Storing the route
-  // the drawer was opened on means it closes itself when the route changes —
-  // derived rather than reset from an effect.
   const [openedOn, setOpenedOn] = useState<string | null>(null);
   const menuOpen = openedOn === pathname;
 
@@ -32,7 +30,7 @@ export default function Header() {
   return (
     <header className={isHome ? 'site-header home-view' : 'site-header'}>
       <div className="shell header-inner">
-        <Link className="brand" href="/" aria-label="SPS Marbella home">
+        <Link className="brand" href={href('home')} aria-label="SPS Marbella home">
           {HEADER_BRAND === 'logo' ? (
             <Image
               src="/assets/sps-logo-mark.png"
@@ -54,23 +52,26 @@ export default function Header() {
           id="mainNav"
           aria-label="Main navigation"
         >
-          {NAV_ROUTES.map((key) => (
-            <Link
-              key={key}
-              href={routeHref(key)}
-              data-route={key}
-              className={key === route ? 'active' : undefined}
-              aria-current={key === route ? 'page' : undefined}
-            >
-              {t.nav[key]}
-            </Link>
-          ))}
+          {NAV_ROUTES.map((key) => {
+            const active = key === 'home' ? isHome : key === route && !landingSlug;
+            return (
+              <Link
+                key={key}
+                href={href(key)}
+                data-route={key}
+                className={active ? 'active' : undefined}
+                aria-current={active ? 'page' : undefined}
+              >
+                {t.nav[key]}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="header-actions">
           <LanguageSwitcher />
-          <Link className="header-contact" href="/contact">
-            Contact
+          <Link className="header-contact" href={href('contact')}>
+            {t.nav.contact}
           </Link>
           <button
             type="button"

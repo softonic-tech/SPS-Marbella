@@ -19,6 +19,7 @@ export const es: Translation = {
   discover: 'Conozca SPS',
   heroNote: 'Diseñado para vivir bien · Marbella',
   introEyebrow: 'UNA VISIÓN INTEGRAL',
+  homeH1: 'Construcción y renovación de villas de lujo en Marbella',
   introTitle: 'Cuatro disciplinas. Un socio de confianza.',
   introText:
     'Desde el primer boceto arquitectónico hasta el último mueble a medida, SPS Marbella coordina todas las partes de su proyecto. Un equipo, un único interlocutor y un hogar completo diseñado en torno a su forma de vivir.',

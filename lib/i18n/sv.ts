@@ -19,6 +19,7 @@ export const sv: Translation = {
   discover: 'Upptäck SPS',
   heroNote: 'Skapat för ett vackert liv · Marbella',
   introEyebrow: 'EN SAMMANHÅLLEN VISION',
+  homeH1: 'Exklusivt byggföretag i Marbella och Costa del Sol',
   introTitle: 'Fyra områden. En pålitlig partner.',
   introText:
     'Från den första arkitektskissen till den sista specialbyggda möbeln samlar SPS Marbella alla delar av ditt projekt. Ett team, en kontaktperson och ett komplett hem utformat efter hur du vill leva.',

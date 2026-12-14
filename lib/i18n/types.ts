@@ -77,6 +77,8 @@ export interface Translation {
   discover: string;
   heroNote: string;
   introEyebrow: string;
+  /** Primary homepage H1 for SEO; kept separate from the brand intro line. */
+  homeH1: string;
   introTitle: string;
   introText: string;
   explore: string;

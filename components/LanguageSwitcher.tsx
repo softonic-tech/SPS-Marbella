@@ -4,8 +4,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import { LANGUAGES, LANGUAGE_LABELS } from '@/lib/i18n';
 
 /**
- * EN / ES / SV switcher. The choice is kept in localStorage under `sps-lang`,
- * exactly as the approved site does, so a returning visitor keeps their language.
+ * EN / ES / SV switcher. Changes the URL locale (and remembers the choice).
  */
 export default function LanguageSwitcher() {
   const { lang, setLang } = useLanguage();
