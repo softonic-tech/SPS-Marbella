@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
+import { siteBaseUrl } from '@/lib/seo';
 
 // Stylesheet order mirrors the cascade of the approved index.html.
 // Do not reorder — several blocks deliberately override earlier ones.
@@ -16,7 +17,9 @@ import '@/styles/10-final-overrides.css';
 import '@/styles/12-projects.css';
 import '@/styles/13-motion.css';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+// Single source of truth (lib/seo.ts) so a missing env var can never ship
+// localhost canonicals and hreflang to production.
+const siteUrl = siteBaseUrl();
 
 const description =
   'Luxury villa renovations, new builds, architecture and interior design in Marbella and Costa del Sol. One experienced team from concept to completion.';

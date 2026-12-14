@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import type { Language } from '@/lib/i18n';
-import type { RouteKey } from '@/lib/i18n/types';
-import { CONTACT_EMAIL, CONTACT_PHONE } from '@/lib/site';
+import type { RouteKey, ServiceKey } from '@/lib/i18n/types';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_ES,
+  BUSINESS_ADDRESS,
+  BUSINESS_GEO,
+  BUSINESS_PROFILES,
+} from '@/lib/site';
 import {
   LANDING_SLUGS,
   type LandingSlug,
@@ -165,26 +172,43 @@ export function pageSeo(locale: Language, route: RouteKey): PageSeo {
   return PAGE_SEO[locale][route];
 }
 
-export function hreflangAlternates(route: RouteKey): Metadata['alternates'] {
+/**
+ * hreflang values per locale, most specific first.
+ *
+ * Region-qualified tags are what target Spain: bare `es` competes across every
+ * Spanish-speaking market, so `es-ES` is listed alongside it. English stays
+ * unqualified because it serves the international audience, and is also
+ * x-default.
+ */
+const HREFLANG_TAGS: Record<Language, readonly string[]> = {
+  en: ['en'],
+  es: ['es-ES', 'es'],
+  sv: ['sv-SE', 'sv'],
+};
+
+/** Open Graph wants language_TERRITORY, not a bare language code. */
+const OG_LOCALES: Record<Language, string> = {
+  en: 'en_GB',
+  es: 'es_ES',
+  sv: 'sv_SE',
+};
+
+/** Maps each locale's URL for a route onto all of its hreflang tags. */
+export function hreflangLanguages(hrefFor: (locale: Language) => string): Record<string, string> {
   const languages: Record<string, string> = {};
   for (const locale of allLocales()) {
-    languages[locale] = localizedHref(locale, route);
+    for (const tag of HREFLANG_TAGS[locale]) {
+      languages[tag] = hrefFor(locale);
+    }
   }
-  languages['x-default'] = localizedHref('en', route);
-  return {
-    canonical: localizedHref('en', route),
-    languages,
-  };
+  languages['x-default'] = hrefFor('en');
+  return languages;
 }
 
 export function buildPageMetadata(locale: Language, route: RouteKey): Metadata {
   const seo = pageSeo(locale, route);
   const path = localizedHref(locale, route);
-  const languages: Record<string, string> = {};
-  for (const lang of allLocales()) {
-    languages[lang] = localizedHref(lang, route);
-  }
-  languages['x-default'] = localizedHref('en', route);
+  const languages = hreflangLanguages((lang) => localizedHref(lang, route));
 
   return {
     title: { absolute: seo.title },
@@ -198,8 +222,10 @@ export function buildPageMetadata(locale: Language, route: RouteKey): Metadata {
       title: seo.title,
       description: seo.description,
       url: path,
-      locale: locale === 'en' ? 'en' : locale,
-      alternateLocale: allLocales().filter((l) => l !== locale),
+      locale: OG_LOCALES[locale],
+      alternateLocale: allLocales()
+        .filter((l) => l !== locale)
+        .map((l) => OG_LOCALES[l]),
     },
     twitter: {
       title: seo.title,
@@ -209,25 +235,57 @@ export function buildPageMetadata(locale: Language, route: RouteKey): Metadata {
 }
 
 export function landingHreflang(slug: LandingSlug): Record<string, string> {
-  const languages: Record<string, string> = {};
-  for (const locale of allLocales()) {
-    languages[locale] = localizedLandingHref(locale, slug);
-  }
-  languages['x-default'] = localizedLandingHref('en', slug);
-  return languages;
+  return hreflangLanguages((locale) => localizedLandingHref(locale, slug));
+}
+
+/** Stable @id so every page refers to one business entity, not a new one each time. */
+const BUSINESS_ID = `${siteUrl}/#business`;
+
+/** PostalAddress, omitting any field left unset in lib/site.ts. */
+function postalAddress() {
+  const { streetAddress, locality, region, postalCode, country } = BUSINESS_ADDRESS;
+  const address: Record<string, string> = { '@type': 'PostalAddress' };
+  if (streetAddress) address.streetAddress = streetAddress;
+  if (locality) address.addressLocality = locality;
+  if (region) address.addressRegion = region;
+  if (postalCode) address.postalCode = postalCode;
+  if (country) address.addressCountry = country;
+  return address;
+}
+
+function geoCoordinates() {
+  const { latitude, longitude } = BUSINESS_GEO;
+  if (!latitude || !longitude) return undefined;
+  return { '@type': 'GeoCoordinates', latitude, longitude };
+}
+
+/** The Spanish number is preferred when set — a +46 number gives Google no Spain signal. */
+function businessPhones(): string[] {
+  return [CONTACT_PHONE_ES, CONTACT_PHONE].filter(Boolean);
 }
 
 export function homeBusinessJsonLd() {
+  const geo = geoCoordinates();
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'GeneralContractor', 'HomeAndConstructionBusiness'],
+    '@id': BUSINESS_ID,
     name: 'SPS Marbella',
     url: siteUrl,
     logo: `${siteUrl}/assets/sps-logo-mark.png`,
     image: `${siteUrl}/assets/sps-hero-selected-clean.png`,
     description: HOME_SEO.description,
     email: CONTACT_EMAIL,
-    telephone: CONTACT_PHONE,
+    telephone: businessPhones()[0],
+    ...(businessPhones().length > 1 ? { contactPoint: businessPhones().map((telephone) => ({
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone,
+      availableLanguage: ['en', 'sv', 'es'],
+    })) } : {}),
+    address: postalAddress(),
+    ...(geo ? { geo } : {}),
+    ...(BUSINESS_PROFILES.length ? { sameAs: [...BUSINESS_PROFILES] } : {}),
     areaServed: [
       { '@type': 'City', name: 'Marbella' },
       { '@type': 'AdministrativeArea', name: 'Costa del Sol' },
@@ -244,6 +302,59 @@ export function homeBusinessJsonLd() {
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Development' } },
       ],
     },
+  };
+}
+
+/**
+ * Service schema for a division page, tied to the business entity by @id and
+ * scoped to Marbella / Costa del Sol so the page carries its own local signal
+ * rather than relying on the homepage alone.
+ */
+export function serviceJsonLd(locale: Language, route: ServiceKey) {
+  const seo = pageSeo(locale, route);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${siteUrl}${localizedHref(locale, route)}#service`,
+    name: seo.title,
+    description: seo.description,
+    serviceType: SERVICE_TYPES[route],
+    url: `${siteUrl}${localizedHref(locale, route)}`,
+    inLanguage: locale,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Marbella' },
+      { '@type': 'AdministrativeArea', name: 'Costa del Sol' },
+    ],
+  };
+}
+
+const SERVICE_TYPES: Record<ServiceKey, string> = {
+  architecture: 'Architectural design',
+  construction: 'Villa construction and renovation',
+  interiors: 'Interior design and joinery',
+  development: 'Property development',
+};
+
+/** BreadcrumbList for an inner page, using that locale's public URLs. */
+export function breadcrumbJsonLd(locale: Language, route: RouteKey, label: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'SPS Marbella',
+        item: `${siteUrl}${localizedHref(locale, 'home')}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: label,
+        item: `${siteUrl}${localizedHref(locale, route)}`,
+      },
+    ],
   };
 }
 

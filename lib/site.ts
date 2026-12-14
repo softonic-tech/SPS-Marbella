@@ -57,6 +57,43 @@ export const CONTACT_PHONE_TEL = '+46762500172';
 export const CONTACT_WHATSAPP = 'https://wa.me/46762500172';
 
 /**
+ * Marbella office location, used for LocalBusiness structured data.
+ *
+ * Google weighs name/address/phone consistency between the site and the
+ * Google Business Profile when ranking local results, so these values must
+ * match the GBP listing character for character. Any field left empty is
+ * omitted from the schema rather than guessed — a wrong address is worse
+ * than no address.
+ */
+export const BUSINESS_ADDRESS = {
+  streetAddress: '',
+  locality: 'Marbella',
+  region: 'Malaga',
+  postalCode: '',
+  /** ISO 3166-1 alpha-2. */
+  country: 'ES',
+} as const;
+
+/** Decimal degrees taken from the Google Business Profile pin. Empty = omitted. */
+export const BUSINESS_GEO = {
+  latitude: '',
+  longitude: '',
+} as const;
+
+/**
+ * Public profile URLs for the schema `sameAs` array — Google Business Profile,
+ * Instagram, Facebook, LinkedIn. These tie the website to the GBP entity.
+ */
+export const BUSINESS_PROFILES: readonly string[] = [];
+
+/**
+ * Spanish contact number for the Marbella office. CONTACT_PHONE is a +46
+ * Swedish mobile, which gives Google no Spain signal; set this to the +34
+ * number on the Google Business Profile and it is preferred in the schema.
+ */
+export const CONTACT_PHONE_ES = '';
+
+/**
  * Division photography in /public/assets.
  * Shared by service-page heroes and homepage section tiles.
  */
