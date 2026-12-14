@@ -27,7 +27,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Luxury Construction & Renovation Marbella | SPS',
+    default: 'SPS Marbella | Luxury Renovations & Construction in Marbella',
     template: '%s | SPS Marbella',
   },
   description,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'SPS Marbella',
-    title: 'Luxury Construction & Renovation Marbella | SPS',
+    title: 'SPS Marbella | Luxury Renovations & Construction in Marbella',
     description,
     locale: 'en',
     alternateLocale: ['es', 'sv'],
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Luxury Construction & Renovation Marbella | SPS',
+    title: 'SPS Marbella | Luxury Renovations & Construction in Marbella',
     description,
     images: ['/assets/sps-hero-selected-clean.png'],
   },

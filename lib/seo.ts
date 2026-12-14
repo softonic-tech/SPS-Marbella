@@ -24,7 +24,7 @@ type PageSeo = { title: string; description: string };
 const PAGE_SEO: Record<Language, Record<RouteKey, PageSeo>> = {
   en: {
     home: {
-      title: 'Luxury Construction & Renovation Marbella | SPS',
+      title: 'SPS Marbella | Luxury Renovations & Construction in Marbella',
       description:
         'Luxury villa renovations, new builds, architecture and interior design in Marbella and Costa del Sol. One experienced team from concept to completion.',
     },

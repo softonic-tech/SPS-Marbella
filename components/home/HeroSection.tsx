@@ -45,7 +45,10 @@ export default function HeroSection() {
   const { href } = useLocalizedHref();
 
   return (
-    <section className="editorial-hero" aria-label="SPS Marbella — one vision, four divisions">
+    <section
+      className="editorial-hero"
+      aria-label="SPS Marbella — luxury renovations and construction in Marbella"
+    >
       <div className="hero-identity">
         <div className="hero-identity-mark" aria-hidden="true">
           SPS
